@@ -1,0 +1,45 @@
+import datetime
+
+class ExpenseTracker:
+
+    def __init__(self):
+        self.expenses = []
+
+    def add(self, category, amount, add_date=None):
+        """Store one expense. If no date is given, use today's date."""
+        # Default is None, not today(): a default value is evaluated only once, when the method is defined.
+        if add_date is None:
+            add_date = datetime.date.today()
+        expense = {"category": category, "amount": amount, "date": add_date}
+        self.expenses.append(expense)
+    
+    def total(self):
+        """Return the sum of all expenses, or 0 if there are none."""
+        result = 0
+        for expense in self.expenses:
+            result += expense["amount"]
+        return result
+
+    def total_for(self, category):
+        """Return the sum of the expenses in one category."""
+        result = 0
+        for expense in self.expenses:
+            if category == expense["category"]:
+                result += expense["amount"]
+        return result
+
+    def totals_by_category(self):
+        """Return a dict that maps each category to its total."""
+        totals = {}
+        for expense in self.expenses:
+            category = expense["category"]
+            totals[category] = totals.get(category, 0) + expense["amount"]
+        return totals
+
+    def total_for_month(self, year, month):
+        """Return the sum of the expenses in the given month of the given year."""
+        monthly_total = 0
+        for expense in  self.expenses:
+            if year == expense["date"].year and month == expense["date"].month:
+                monthly_total += expense["amount"]
+        return monthly_total
