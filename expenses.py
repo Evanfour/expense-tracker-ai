@@ -5,12 +5,12 @@ class ExpenseTracker:
     def __init__(self):
         self.expenses = []
 
-    def add(self, category, amount, add_date=None):
-        """Store one expense. If no date is given, use today's date."""
+    def add(self, category, amount, add_date=None, note=None):
+        """Store one expense. If no date is given, use today's date. Note for extra context but is also optional"""
         # Default is None, not today(): a default value is evaluated only once, when the method is defined.
         if add_date is None:
             add_date = datetime.date.today()
-        expense = {"category": category, "amount": amount, "date": add_date}
+        expense = {"category": category, "amount": amount, "date": add_date, "note": note}
         self.expenses.append(expense)
     
     def total(self):
