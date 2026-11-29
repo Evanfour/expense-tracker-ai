@@ -43,3 +43,12 @@ class ExpenseTracker:
             if year == expense["date"].year and month == expense["date"].month:
                 monthly_total += expense["amount"]
         return monthly_total
+
+    def total_for_month_by_category(self, year, month):
+        """Return a dict that maps each category to its total for the given month of the given year"""
+        total_month_category = {}
+        for expense in self.expenses:
+            if year == expense["date"].year and month == expense["date"].month:
+                category = expense["category"]
+                total_month_category[category] = total_month_category.get(category, 0) + expense["amount"]
+        return total_month_category
