@@ -1,5 +1,6 @@
 from expenses import ExpenseTracker
 from expenses import Expense
+from expenses import RecurringExpense
 import datetime
 
 class TestExpenseTracker:
@@ -63,3 +64,14 @@ class TestExpense:
     def test_given_date_is_kept(self):
         expense = Expense("coffee", 3, datetime.date(2026, 12, 3))
         assert expense.date == datetime.date(2026, 12, 3)
+
+class TestRecurringExpense:
+
+    def test_keeps_frequency_and_parent_fields(self):
+        rent = RecurringExpense("rent", 500, "monthly", datetime.date(2026, 4, 17), "half-rent")
+        assert rent.category == "rent"
+        assert rent.amount == 500
+        assert rent.frequency == "monthly"
+        assert rent.date == datetime.date(2026, 4, 17)
+        assert rent.note == "half-rent"
+        

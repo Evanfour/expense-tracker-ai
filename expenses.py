@@ -14,6 +14,13 @@ class Expense:
         self.note = note
 
 
+class RecurringExpense(Expense):
+    """An expense that repeats, with a frequency such as monthly."""
+    def __init__(self, category, amount, frequency, add_date=None, note=None):
+        super().__init__(category, amount, add_date, note)
+        self.frequency = frequency
+
+
 class ExpenseTracker:
 
     def __init__(self):
