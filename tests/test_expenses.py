@@ -1,7 +1,9 @@
+import pytest
 from expenses import ExpenseTracker
 from expenses import Expense
 from expenses import RecurringExpense
 import datetime
+
 
 class TestExpenseTracker:
 
@@ -64,6 +66,27 @@ class TestExpense:
     def test_given_date_is_kept(self):
         expense = Expense("coffee", 3, datetime.date(2026, 12, 3))
         assert expense.date == datetime.date(2026, 12, 3)
+
+    def test_negative_amount(self):
+        with pytest.raises(ValueError):
+            Expense("coffee", -50)
+            
+    def test_zero_amount(self):
+        with pytest.raises(ValueError):
+            Expense("coffee", 0)
+
+    def test_no_name_category(self):
+        with pytest.raises(ValueError):
+            Expense("", 10)
+
+    def test_space_only_category(self):
+        with pytest.raises(ValueError):
+            Expense("   ", 10)
+
+    def test_no_int_in_amount(self):
+        with pytest.raises(TypeError):
+            Expense("coffee", "abc")
+
 
 class TestRecurringExpense:
 

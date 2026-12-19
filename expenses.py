@@ -5,9 +5,13 @@ class Expense:
 
     def __init__(self, category, amount, add_date=None, note=None):
         """If no date is given, use today's date. Note for extra context but is also optional"""
-        # Default is None, not today(): a default value is evaluated only once, when the method is defined.
+        if amount <= 0:
+            raise ValueError(f"{amount} is not valid because it cannot be negative or zero")
+        if not category.strip():
+            raise ValueError("Category needs to have a name")
         self.category = category
         self.amount = amount
+        # Default is None, not today(): a default value is evaluated only once, when the method is defined.
         if add_date is None:
             add_date = datetime.date.today()
         self.date = add_date
