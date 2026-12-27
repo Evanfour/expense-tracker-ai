@@ -57,6 +57,29 @@ class TestExpenseTracker:
         total = tracker.total_for_month_by_category(2026, 4)
         assert total == {"coffee": 7, "tobacco": 9}
 
+    def test_id_order(self):
+        tracker = ExpenseTracker()
+        tracker.add("tobacco", 5 , datetime.date(2027, 4, 17))
+        tracker.add("coffee", 4 , datetime.date(2024, 4, 12))
+        assert tracker.expenses[0].id == 1
+        assert tracker.expenses[1].id == 2
+
+    def test_remove_id(self):
+        tracker = ExpenseTracker()
+        tracker.add("tobacco", 5 , datetime.date(2027, 4, 17))
+        tracker.add("coffee", 2 , datetime.date(2024, 4, 12))
+        tracker.add("coffee", 4 , datetime.date(2024, 4, 12))
+        tracker.add("coffee", 5 , datetime.date(2024, 4, 12))
+        tracker.delete(2)
+        assert tracker.total() == 14
+
+    def test_no_id_for_removal(self):
+        tracker = ExpenseTracker()
+        tracker.add("tobacco", 5 , datetime.date(2027, 4, 17))
+        with pytest.raises(ValueError):
+            tracker.delete(99)
+            
+
 class TestExpense:
 
     def test_date_is_today_when_not_given(self):
