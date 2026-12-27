@@ -28,12 +28,24 @@ class RecurringExpense(Expense):
 class ExpenseTracker:
 
     def __init__(self):
+        self.next_id = 1
         self.expenses = []
 
     def add(self, category, amount, add_date=None, note=None):
         """Store one expense."""
         expense = Expense(category, amount, add_date, note)
+        expense.id = self.next_id
+        self.next_id += 1
         self.expenses.append(expense)
+
+    def delete(self, expense_id):
+        """Delete one expense"""
+        for e in self.expenses:
+            if e.id == expense_id:
+                self.expenses.remove(e)
+                return     
+        raise ValueError(f"Id {expense_id} is not found")
+
     
     def total(self):
         """Return the sum of all expenses, or 0 if there are none."""
