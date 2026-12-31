@@ -1,12 +1,15 @@
 import datetime
 
+
 class Expense:
     """One expense: category, amount, date and an optional note"""
 
     def __init__(self, category, amount, add_date=None, note=None):
         """If no date is given, use today's date. Note for extra context but is also optional"""
         if amount <= 0:
-            raise ValueError(f"{amount} is not valid because it cannot be negative or zero")
+            raise ValueError(
+                f"{amount} is not valid because it cannot be negative or zero"
+            )
         if not category.strip():
             raise ValueError("Category needs to have a name")
         self.category = category
@@ -20,13 +23,13 @@ class Expense:
 
 class RecurringExpense(Expense):
     """An expense that repeats, with a frequency such as monthly."""
+
     def __init__(self, category, amount, frequency, add_date=None, note=None):
         super().__init__(category, amount, add_date, note)
         self.frequency = frequency
 
 
 class ExpenseTracker:
-
     def __init__(self):
         self.next_id = 1
         self.expenses = []
@@ -43,10 +46,9 @@ class ExpenseTracker:
         for e in self.expenses:
             if e.id == expense_id:
                 self.expenses.remove(e)
-                return     
+                return
         raise ValueError(f"Id {expense_id} is not found")
 
-    
     def total(self):
         """Return the sum of all expenses, or 0 if there are none."""
         result = 0
@@ -84,5 +86,7 @@ class ExpenseTracker:
         for expense in self.expenses:
             if year == expense.date.year and month == expense.date.month:
                 category = expense.category
-                total_month_category[category] = total_month_category.get(category, 0) + expense.amount
+                total_month_category[category] = (
+                    total_month_category.get(category, 0) + expense.amount
+                )
         return total_month_category
